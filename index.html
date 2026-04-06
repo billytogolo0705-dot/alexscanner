@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Automata Terminal Scanner</title>
+
+<style>
+
+body{
+background:#0f172a;
+color:#00ffcc;
+font-family:monospace;
+margin:0;
+padding:20px;
+}
+
+.terminal{
+max-width:700px;
+margin:auto;
+background:#020617;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 20px rgba(0,255,200,0.2);
+}
+
+h2{
+color:#38bdf8;
+}
+
+input{
+width:100%;
+padding:10px;
+background:black;
+color:#00ffcc;
+border:1px solid #00ffcc;
+font-family:monospace;
+}
+
+button{
+margin-top:10px;
+padding:10px;
+background:#00ffcc;
+border:none;
+cursor:pointer;
+}
+
+.log{
+margin-top:15px;
+height:200px;
+overflow:auto;
+background:black;
+padding:10px;
+border-radius:5px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="terminal">
+
+<h2>Automata Scanner Terminal</h2>
+
+<input id="input">
+
+<button onclick="scan()">Run Scanner</button>
+
+<div class="log" id="log"></div>
+
+</div>
+
+<script>
+
+function log(msg){
+let l=document.getElementById("log");
+l.innerHTML+=msg+"<br>";
+l.scrollTop=l.scrollHeight;
+}
+
+function scan(){
+
+let val=document.getElementById("input").value;
+let l=document.getElementById("log");
+
+l.innerHTML="";
+
+log(">> Starting Scanner...");
+log(">> Reading input...");
+
+let chars=val.split("");
+
+chars.forEach((c,i)=>{
+log("Reading: "+c);
+});
+
+let pattern=/^[+-]?\d+(\.\d+)?\s?[xX*]\s?10\^[-+]?\d+$/;
+
+if(pattern.test(val)){
+log(">> RESULT: VALID");
+}else{
+log(">> RESULT: INVALID");
+}
+
+}
+
+</script>
+
+</body>
+</html>
